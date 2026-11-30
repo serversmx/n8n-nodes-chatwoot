@@ -33,11 +33,11 @@ export type ChatwootContext =
 
 /**
  * Chatwoot API targeted by a request. Selects the credential, the base path and the auth header:
- * - application:   chatwootApi,         {baseUrl}/api/v1/accounts/{accountId}{endpoint}, api_access_token
- * - applicationV2: chatwootApi,         {baseUrl}/api/v2/accounts/{accountId}{endpoint}, api_access_token
- * - platform:      chatwootPlatformApi, {baseUrl}/platform/api/v1{endpoint},             api_access_token
+ * - application:   chatwootApi,         {baseUrl}/api/v1/accounts/{accountId}{endpoint}, Api-Access-Token
+ * - applicationV2: chatwootApi,         {baseUrl}/api/v2/accounts/{accountId}{endpoint}, Api-Access-Token
+ * - platform:      chatwootPlatformApi, {baseUrl}/platform/api/v1{endpoint},             Api-Access-Token
  * - public:        chatwootPublicApi,   {baseUrl}/public/api/v1{endpoint},                no auth
- * - user:          chatwootApi,         {baseUrl}/api/v1{endpoint} (not account-scoped, e.g. /profile), api_access_token
+ * - user:          chatwootApi,         {baseUrl}/api/v1{endpoint} (not account-scoped, e.g. /profile), Api-Access-Token
  */
 export type ChatwootApi = 'application' | 'applicationV2' | 'platform' | 'public' | 'user';
 
@@ -760,7 +760,11 @@ export async function chatwootRequest(
     (multipart || Object.keys(body as IDataObject).length > 0);
 
   const headers: IDataObject = {};
-  if (config.auth) headers.api_access_token = credentials.apiAccessToken as string;
+  // RFC-compliant dash form. Proxies validating header names per RFC 7230
+  // (e.g. Caddy) drop underscore headers before they reach the app, so the
+  // underscore variant 401s behind them. Rack normalizes both forms to the
+  // same HTTP_API_ACCESS_TOKEN env var, so the dash form works everywhere.
+  if (config.auth) headers['Api-Access-Token'] = credentials.apiAccessToken as string;
   // Multipart bodies must not get a JSON content type: axios sets the multipart boundary itself
   if (sendBody && !multipart) headers['Content-Type'] = 'application/json';
   Object.assign(headers, options.headers);

@@ -23,8 +23,8 @@ import { createMockExecuteFunctions, runChatwootNode } from './helpers/mockExecu
 import type { MockResponse, RecordedCall } from './helpers/mockExecuteFunctions';
 
 const APP = 'https://chatwoot.test/api/v1/accounts/1';
-const JSON_HEADERS = { api_access_token: 'test-token', 'Content-Type': 'application/json' };
-const NO_BODY_HEADERS = { api_access_token: 'test-token' };
+const JSON_HEADERS = { 'Api-Access-Token': 'test-token', 'Content-Type': 'application/json' };
+const NO_BODY_HEADERS = { 'Api-Access-Token': 'test-token' };
 
 async function runExpectingError(params: Record<string, unknown>, responses: MockResponse[] = []) {
   const mock = createMockExecuteFunctions({

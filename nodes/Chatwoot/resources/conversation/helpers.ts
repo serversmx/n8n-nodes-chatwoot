@@ -213,7 +213,7 @@ export async function assertCaptainAssignmentSupported(
   try {
     const baseUrl = normalizeBaseUrl(String(credentials.baseUrl ?? ''));
     // GET {baseUrl}/api is Chatwoot's unauthenticated version endpoint; `getCredentials` above is only
-    // used for baseUrl, and sending the api_access_token header here would be misleading (the request
+    // used for baseUrl, and sending the Api-Access-Token header here would be misleading (the request
     // needs no auth).
     // eslint-disable-next-line
     const info = (await this.helpers.httpRequest({

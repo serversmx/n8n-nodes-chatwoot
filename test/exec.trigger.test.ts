@@ -353,7 +353,7 @@ describe('checkExists (account webhook)', () => {
     expect(mock.calls).toHaveLength(1);
     expect(mock.calls[0].method).toBe('GET');
     expect(mock.calls[0].url).toBe(`${API_ROOT}/webhooks`);
-    expect(mock.calls[0].headers).toEqual({ api_access_token: 'test-token' });
+    expect(mock.calls[0].headers).toEqual({ 'Api-Access-Token': 'test-token' });
     expect(mock.calls[0].qs).toBeUndefined();
     expect(mock.calls[0].queryString).toBe('');
     expect(mock.calls[0].body).toBeUndefined();
@@ -536,7 +536,7 @@ describe('create (account webhook)', () => {
     expect(mock.calls[0].method).toBe('POST');
     expect(mock.calls[0].url).toBe(`${API_ROOT}/webhooks`);
     expect(mock.calls[0].headers).toEqual({
-      api_access_token: 'test-token',
+      'Api-Access-Token': 'test-token',
       'Content-Type': 'application/json',
     });
     expect(mock.calls[0].body).toEqual({
