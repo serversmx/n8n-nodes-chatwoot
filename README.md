@@ -33,7 +33,7 @@ A comprehensive n8n community node for [Chatwoot](https://www.chatwoot.com/) - t
 
 ## Screenshots
 
-Taken in n8n 2.40.7 with the example workflows in [`examples/workflows`](examples/workflows) (sample data is fictional and pinned, so you can open them without a Chatwoot server).
+Taken in n8n 3.4.2 with the example workflows in [`examples/workflows`](examples/workflows) (sample data is fictional and pinned, so you can open them without a Chatwoot server).
 
 **WhatsApp auto-triage** — the trigger filters incoming messages, then the node labels the conversation and replies:
 
@@ -46,6 +46,10 @@ Taken in n8n 2.40.7 with the example workflows in [`examples/workflows`](example
 | AI Agent with Chatwoot tools (`$fromAI`) | Report › Account Summary |
 |---|---|
 | ![AI Agent using Chatwoot tools](assets/screenshots/workflow-ai-agent-tools.png) | ![Account summary report](assets/screenshots/report-account-summary.png) |
+
+The operation picker for a resource (here Conversation), with a description for every operation:
+
+![Conversation operations](assets/screenshots/conversation-operations.png)
 
 ---
 
@@ -73,11 +77,12 @@ Taken in n8n 2.40.7 with the example workflows in [`examples/workflows`](example
 
 ## Installation
 
-> **n8n 3.0 (October 2026)**: unverified community packages are disabled by default
+> **n8n 3.x**: since n8n 3.0, unverified community packages are disabled by default
 > (`N8N_UNVERIFIED_PACKAGES_ENABLED` defaults to `false`, down from `true` on 2.x). Until this
 > package is verified by n8n, set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` on your n8n instance to
-> keep installing or updating it — otherwise the install fails and n8n 3.0 also refuses to load an
-> already-installed unverified package. This has no effect on n8n 2.x.
+> keep installing or updating it — otherwise the install fails and n8n 3.x also refuses to load an
+> already-installed unverified package. This has no effect on n8n 2.x. The package is tested in
+> production on n8n 3.4.2.
 
 ### Community Nodes (Recommended)
 
@@ -776,7 +781,7 @@ regular workflow step. Connect it like any other tool sub-node, then either:
 Every operation the node otherwise supports is available this way — there's no separate "AI tool"
 mode. The usual guidance for tool-enabled community nodes applies: keep the exposed surface to the
 handful of operations the agent actually needs (one Chatwoot node per operation is easier for a
-model to use reliably than one node with 39 resources and 230+ operations all exposed at once).
+model to use reliably than one node with 39 resources and 260+ operations all exposed at once).
 
 ---
 
@@ -818,9 +823,9 @@ managing instances, etc.) alongside this node for the Chatwoot side of the integ
 
 | | Supported | Notes |
 |---|---|---|
-| **Chatwoot** | 4.13 – 4.18 | Verified against each version's documented API behavior. Some operations require an Enterprise license or a specific account feature flag (noted in their description) — Chatwoot answers 401/403 for those on Community Edition or when the feature is off. |
-| **n8n** | 2.x, 3.4.x | Works on current n8n 2.x releases; tested with n8n 3.4.x. |
-| **n8n 3.0** | Not verified yet | Unverified community packages are disabled by default in n8n 3.0 (planned October 2026) — set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` until this package is verified. See [Installation](#installation). |
+| **Chatwoot** | 4.13 – 4.18 | Verified against each version's documented API behavior; also in production use against Chatwoot 4.20.x. Some operations require an Enterprise license or a specific account feature flag (noted in their description) — Chatwoot answers 401/403 for those on Community Edition or when the feature is off. |
+| **n8n** | 2.x, 3.x | Works on current n8n 2.x releases; tested in production on n8n 3.4.2 (`n8n-workflow` 3.4.1). |
+| **n8n 3.x install** | Needs a flag | Unverified community packages are disabled by default since n8n 3.0 — set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` until this package is verified. See [Installation](#installation). |
 | **Node.js** | \>= 18 | Matches the `engines.node` requirement in `package.json`. |
 
 Version-specific behavior worth knowing about:
