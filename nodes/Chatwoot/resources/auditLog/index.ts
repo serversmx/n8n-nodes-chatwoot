@@ -17,7 +17,7 @@ export const auditLogOperations: INodeProperties = {
       value: 'getAll',
       description:
         'Get audit log entries (who changed agents, inboxes, teams, webhooks, automations, macros, sign-ins, deleted conversations/messages). Enterprise, administrators only; an empty list can mean the audit_logs feature is disabled. Since 4.18 IPs are masked and a location is added.',
-      action: 'Get audit logs',
+      action: 'Get many audit logs',
     },
   ],
   default: 'getAll',

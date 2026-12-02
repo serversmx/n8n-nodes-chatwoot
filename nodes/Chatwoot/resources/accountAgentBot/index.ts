@@ -49,7 +49,7 @@ export const accountAgentBotOperations: INodeProperties = {
       value: 'getAll',
       description:
         'List the agent bots created by this Platform App, optionally only those of one account',
-      action: 'Get platform agent bots',
+      action: 'Get many platform agent bots',
     },
     {
       name: 'Update',

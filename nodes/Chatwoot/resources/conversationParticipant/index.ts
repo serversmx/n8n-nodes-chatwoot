@@ -12,7 +12,7 @@ export const conversationParticipantOperations: INodeProperties = {
   displayOptions: { show: { resource: ['conversationParticipant'] } },
   options: [
     { name: 'Add', value: 'add', description: 'Add agents as participants of a conversation', action: 'Add conversation participants' },
-    { name: 'Get Many', value: 'getAll', description: 'Get all participants of a conversation', action: 'Get conversation participants' },
+    { name: 'Get Many', value: 'getAll', description: 'Get all participants of a conversation', action: 'Get many conversation participants' },
     { name: 'Remove', value: 'remove', description: 'Remove participants from a conversation', action: 'Remove conversation participants' },
     {
       name: 'Replace',

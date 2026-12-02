@@ -46,7 +46,7 @@ export const publicConversationOperations: INodeProperties = {
       value: 'getAll',
       description:
         'List the conversations of a contact, each with its messages. Unless the contact is verified with an identifier hash, only conversations created with the same source_id are returned.',
-      action: 'Get public conversations',
+      action: 'Get many public conversations',
     },
     {
       name: 'Resolve',

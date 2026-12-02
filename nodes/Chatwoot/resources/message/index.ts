@@ -32,7 +32,7 @@ export const messageOperations: INodeProperties = {
       name: 'Get Many',
       value: 'getAll',
       description: 'Get messages from a conversation, oldest first',
-      action: 'Get messages from conversation',
+      action: 'Get many messages from conversation',
     },
     {
       name: 'Retry',

@@ -33,7 +33,7 @@ export const accountUserOperations: INodeProperties = {
       name: 'Get Many',
       value: 'getAll',
       description: 'List the memberships of an account: user_id, role, availability and timestamps',
-      action: 'Get account users',
+      action: 'Get many account users',
     },
   ],
   default: 'getAll',
