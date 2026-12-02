@@ -91,6 +91,10 @@ The operation picker for a resource (here Conversation), with a description for 
 3. Enter `@renatoascencio/n8n-nodes-chatwoot`
 4. Accept the risks and select **Install**
 
+![Install community node dialog](assets/screenshots/install-community-node.png)
+
+*Settings > Community Nodes > Install, with the package name filled in and the risk checkbox ticked.*
+
 ### Manual Installation
 
 ```bash
@@ -136,6 +140,10 @@ Used for most operations - managing conversations, contacts, messages, teams, et
 | **Base URL** | Your Chatwoot instance URL | `https://app.chatwoot.com` or `https://chatwoot.yourdomain.com` |
 | **Account ID** | Your Chatwoot account ID | Found in URL: `/app/accounts/1/...` |
 | **API Access Token** | Your personal API token | Found in Profile Settings |
+
+![Chatwoot API credential form](assets/screenshots/credentials.png)
+
+*The Chatwoot API credential in n8n, filled in with sample values (the token is masked).*
 
 **Getting Your API Access Token:**
 1. Log in to Chatwoot
@@ -1038,8 +1046,8 @@ requirement (mandatory since May 1, 2026: publish via a GitHub Action and includ
 3. Once merged to `main`, tag the release and push the tag:
 
    ```bash
-   git tag v0.9.0
-   git push origin v0.9.0
+   git tag vX.Y.Z
+   git push origin vX.Y.Z
    ```
 
 4. `.github/workflows/publish.yml` runs on the `v*` tag: `npm ci`, `npm test`, `npm run build`,

@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.2] - 2026-12-02
+
+Documentation release: no code changes. Published so the README shown on npm matches the repository.
+
+### Changed
+
+- README: compatibility and installation sections describe n8n 3.x as current (tested in production on n8n 3.4.2).
+- Screenshots retaken on n8n 3.4.2, plus new ones of the Community Nodes install dialog, the Chatwoot API credential form and
+  the operation picker.
+
 ## [0.9.1] - 2026-12-02
 
 Maintenance release: tooling brought up to date for n8n 3.x. No behavior changes.
