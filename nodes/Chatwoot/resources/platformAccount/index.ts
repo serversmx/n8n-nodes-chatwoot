@@ -42,7 +42,7 @@ export const platformAccountOperations: INodeProperties = {
       name: 'Get Many',
       value: 'getAll',
       description: 'List the accounts created by this Platform App',
-      action: 'Get accounts',
+      action: 'Get many accounts',
     },
     {
       name: 'Update',

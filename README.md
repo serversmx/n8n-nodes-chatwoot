@@ -819,7 +819,7 @@ managing instances, etc.) alongside this node for the Chatwoot side of the integ
 | | Supported | Notes |
 |---|---|---|
 | **Chatwoot** | 4.13 – 4.18 | Verified against each version's documented API behavior. Some operations require an Enterprise license or a specific account feature flag (noted in their description) — Chatwoot answers 401/403 for those on Community Edition or when the feature is off. |
-| **n8n** | 2.x | Works on current n8n 2.x releases. |
+| **n8n** | 2.x, 3.4.x | Works on current n8n 2.x releases; tested with n8n 3.4.x. |
 | **n8n 3.0** | Not verified yet | Unverified community packages are disabled by default in n8n 3.0 (planned October 2026) — set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` until this package is verified. See [Installation](#installation). |
 | **Node.js** | \>= 18 | Matches the `engines.node` requirement in `package.json`. |
 

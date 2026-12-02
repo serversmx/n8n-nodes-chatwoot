@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.1] - 2026-12-02
+
+Maintenance release: tooling brought up to date for n8n 3.x. No behavior changes.
+
+### Changed
+
+- Dev tooling: added `n8n-workflow` `~3.4.1` as a devDependency and updated
+  `@n8n/eslint-plugin-community-nodes` to `^1.5.0`.
+- The action labels of the "Get Many" operations of Account Agent Bot, Account User, Audit Log,
+  Conversation Participant, Message, Platform Account, Public Conversation and Public Message now
+  read "Get many ..." (display text only; operation and resource values are unchanged).
+- Tested with n8n 3.4.x.
+
 ## [0.9.0] - 2026-09-25
 
 A large correctness and hardening release. An independent audit of 0.8.3 against the Chatwoot

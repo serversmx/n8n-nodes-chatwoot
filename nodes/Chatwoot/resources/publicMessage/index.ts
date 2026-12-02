@@ -26,7 +26,7 @@ export const publicMessageOperations: INodeProperties = {
       value: 'getAll',
       description:
         'Get the messages of a conversation as the contact sees them (no private notes or activity messages), oldest first. Unless the contact is verified with an identifier hash, only conversations created with the same source_id are found.',
-      action: 'Get public messages',
+      action: 'Get many public messages',
     },
     {
       name: 'Update',
