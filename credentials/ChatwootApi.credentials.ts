@@ -89,7 +89,9 @@ export class ChatwootApi implements ICredentialType {
     type: 'generic',
     properties: {
       headers: {
-        api_access_token: '={{$credentials.apiAccessToken}}',
+        // Dash form: proxies validating header names per RFC 7230 (e.g. Caddy)
+        // drop underscore headers before they reach the app.
+        'Api-Access-Token': '={{$credentials.apiAccessToken}}',
       },
     },
   };

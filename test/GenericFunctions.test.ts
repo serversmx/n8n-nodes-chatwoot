@@ -346,19 +346,19 @@ describe('GenericFunctions', () => {
   // Auth header patterns
   // =========================================================================
   describe('auth header patterns', () => {
-    it('Application API uses api_access_token header', () => {
-      const headers = { api_access_token: 'tok', 'Content-Type': 'application/json' };
-      expect(headers).toHaveProperty('api_access_token');
+    it('Application API uses Api-Access-Token header', () => {
+      const headers = { 'Api-Access-Token': 'tok', 'Content-Type': 'application/json' };
+      expect(headers).toHaveProperty('Api-Access-Token');
     });
 
-    it('Platform API uses api_access_token header', () => {
-      const headers = { api_access_token: 'ptok', 'Content-Type': 'application/json' };
-      expect(headers).toHaveProperty('api_access_token');
+    it('Platform API uses Api-Access-Token header', () => {
+      const headers = { 'Api-Access-Token': 'ptok', 'Content-Type': 'application/json' };
+      expect(headers).toHaveProperty('Api-Access-Token');
     });
 
     it('Public API has no auth token header', () => {
       const headers = { 'Content-Type': 'application/json' };
-      expect(headers).not.toHaveProperty('api_access_token');
+      expect(headers).not.toHaveProperty('Api-Access-Token');
       expect(headers).not.toHaveProperty('Authorization');
     });
   });

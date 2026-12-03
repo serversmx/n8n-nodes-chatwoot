@@ -73,14 +73,14 @@ async function captureError(promise: Promise<unknown>): Promise<NodeApiError> {
 // ============================================================================
 
 describe('request core', () => {
-  it('Application API: account URL, api_access_token header, JSON only when a body is sent', async () => {
+  it('Application API: account URL, Api-Access-Token header, JSON only when a body is sent', async () => {
     const mock = mockCtx([{ method: 'GET', url: `${APP}/conversations/5`, body: { id: 5 } }]);
     const result = await chatwootApiRequest.call(mock.ctx, 'GET', '/conversations/5');
 
     expect(result).toEqual({ id: 5 });
     const [call] = mock.calls;
     expect(call.url).toBe(`${APP}/conversations/5`);
-    expect(call.headers).toEqual({ api_access_token: 'test-token' });
+    expect(call.headers).toEqual({ 'Api-Access-Token': 'test-token' });
     expect(call.body).toBeUndefined();
     expect(call.qs).toBeUndefined();
     expect(call.options.json).toBe(true);
@@ -98,7 +98,7 @@ describe('request core', () => {
     ]);
     await chatwootPlatformApiRequest.call(mock.ctx, 'POST', '/accounts', { name: 'Acme' });
     const [call] = mock.calls;
-    expect(call.headers.api_access_token).toBe('platform-token');
+    expect(call.headers['Api-Access-Token']).toBe('platform-token');
     expect(call.headers['Content-Type']).toBe('application/json');
     expect(call.body).toEqual({ name: 'Acme' });
   });
@@ -112,7 +112,7 @@ describe('request core', () => {
     });
     const [call] = mock.calls;
     expect(call.url).toBe(`${BASE}/public/api/v1/inboxes/abc/contacts`);
-    expect(call.headers).not.toHaveProperty('api_access_token');
+    expect(call.headers).not.toHaveProperty('Api-Access-Token');
     expect(call.body).toEqual({ name: 'Jane' });
   });
 
@@ -378,7 +378,7 @@ describe('multipart', () => {
     expect(result).toEqual({ id: 1 });
     const [call] = mock.calls;
     expect(call.body).toBeInstanceOf(FormData);
-    expect(call.headers).toEqual({ api_access_token: 'test-token' });
+    expect(call.headers).toEqual({ 'Api-Access-Token': 'test-token' });
     expect(call.formData).toEqual([
       { name: 'content', kind: 'field', value: 'Hi' },
       { name: 'message_type', kind: 'field', value: 'outgoing' },
@@ -1068,7 +1068,7 @@ describe('chatwootApiRequestAllItems', () => {
     ]);
     const bots = await chatwootPlatformApiRequestAllItems.call(mock.ctx, 'GET', '/agent_bots');
     expect(bots).toHaveLength(2);
-    expect(mock.calls[0].headers.api_access_token).toBe('platform-token');
+    expect(mock.calls[0].headers['Api-Access-Token']).toBe('platform-token');
   });
 
   it('extractItems / getPaginationMeta helpers', () => {
@@ -1237,7 +1237,7 @@ describe('chatwootApiRequestAllMessages', () => {
       endpoint: '/inboxes/i/contacts/c/conversations/9/messages',
     });
     expect(ids(result)).toEqual([43, 44, 45]);
-    expect(mock.calls[0].headers).not.toHaveProperty('api_access_token');
+    expect(mock.calls[0].headers).not.toHaveProperty('Api-Access-Token');
   });
 
   it('execute-level: message getAll with limit 1 returns the latest message', async () => {

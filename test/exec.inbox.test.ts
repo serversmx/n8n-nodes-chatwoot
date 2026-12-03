@@ -339,7 +339,7 @@ describe('profile', () => {
     });
     expect(calls).toHaveLength(1);
     expect(calls[0].url).toBe(`${BASE}/api/v1/profile`);
-    expect(calls[0].headers).toEqual({ api_access_token: 'test-token' });
+    expect(calls[0].headers).toEqual({ 'Api-Access-Token': 'test-token' });
     expect(calls[0].body).toBeUndefined();
     expect(json(output)).toEqual([userProfile()]);
   });

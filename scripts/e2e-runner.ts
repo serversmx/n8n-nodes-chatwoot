@@ -117,7 +117,7 @@ async function apiRequest(
 
 async function testApplicationApi(config: EnvConfig, results: TestResult[]): Promise<void> {
   const base = `${config.chatwootBaseUrl}/api/v1/accounts/${config.chatwootAccountId}`;
-  const headers = { api_access_token: config.chatwootToken };
+  const headers = { 'Api-Access-Token': config.chatwootToken };
 
   console.log('\n=== Application API Tests ===\n');
 
@@ -306,7 +306,7 @@ async function testApplicationApi(config: EnvConfig, results: TestResult[]): Pro
 
 async function testPlatformApi(config: EnvConfig, results: TestResult[]): Promise<void> {
   const base = `${config.chatwootBaseUrl}/platform/api/v1`;
-  const headers = { api_access_token: config.chatwootPlatformToken };
+  const headers = { 'Api-Access-Token': config.chatwootPlatformToken };
   const skipAll = (reason: string) => {
     console.log(`  SKIP: ${reason}`);
     results.push(

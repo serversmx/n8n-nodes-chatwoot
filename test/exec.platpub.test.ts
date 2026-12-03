@@ -540,7 +540,7 @@ describe('platformAccount', () => {
       `POST ${PLATFORM}/accounts`,
       `PATCH ${PLATFORM}/accounts/12`,
     ]);
-    expect(calls[0].headers.api_access_token).toBe('platform-token');
+    expect(calls[0].headers['Api-Access-Token']).toBe('platform-token');
     expect(calls[0].body).toEqual({
       name: 'Acme',
       locale: 'es',
@@ -809,7 +809,7 @@ describe('platformUser', () => {
     });
     expect(calls).toHaveLength(1);
     expect(calls[0].url).toBe(`${PLATFORM}/users/5`);
-    expect(calls[0].headers.api_access_token).toBe('platform-token');
+    expect(calls[0].headers['Api-Access-Token']).toBe('platform-token');
     expect(calls[0].body).toBeUndefined();
     expect(json(output)).toEqual([platformUser()]);
   });
@@ -1206,7 +1206,7 @@ describe('publicContact', () => {
       ],
     });
     expect(calls[0].url).toBe(`${INBOX}/contacts`);
-    expect(calls[0].headers.api_access_token).toBeUndefined();
+    expect(calls[0].headers['Api-Access-Token']).toBeUndefined();
     expect(calls[0].body).toEqual({
       source_id: '5215512345678',
       identifier: 'user-42',
@@ -1596,7 +1596,7 @@ describe('publicMessage', () => {
     expect(call.api).toBe('public');
     expect(call.body).toBeInstanceOf(FormData);
     expect(call.headers['Content-Type']).toBeUndefined();
-    expect(call.headers.api_access_token).toBeUndefined();
+    expect(call.headers['Api-Access-Token']).toBeUndefined();
     expect(call.formData).toEqual([
       { name: 'content', kind: 'field', value: 'Adjunto' },
       { name: 'echo_id', kind: 'field', value: 'e-2' },
@@ -1846,7 +1846,7 @@ describe('publicInbox', () => {
       responses: [{ method: 'GET', url: INBOX, body: publicInbox }],
     });
     expect(calls[0].url).toBe(INBOX);
-    expect(calls[0].headers.api_access_token).toBeUndefined();
+    expect(calls[0].headers['Api-Access-Token']).toBeUndefined();
     expect(json(output)).toEqual([publicInbox]);
   });
 
